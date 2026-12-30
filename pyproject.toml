@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seismic-event-classification"
+version = "1.0.0"
+description = "An interpretable decision tree that labels simulated seismic samples"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Ömer Faruk Akçay" }]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.6",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab>=4.2"]
+dev = ["pytest>=8.0", "ruff>=0.9"]
+
+[project.scripts]
+seismic-events = "seismic_events.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RET", "PTH", "RUF"]
