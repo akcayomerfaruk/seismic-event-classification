@@ -1,0 +1,41 @@
+{
+  "samples": {
+    "total": 400,
+    "train": 320,
+    "test": 80
+  },
+  "best_params": {
+    "max_depth": 2,
+    "min_samples_leaf": 10
+  },
+  "cross_validation_f1": 1.0,
+  "tree": {
+    "depth": 2,
+    "leaves": 3
+  },
+  "test": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "confusion_matrix": [
+      [
+        40,
+        0
+      ],
+      [
+        0,
+        40
+      ]
+    ]
+  },
+  "rules": [
+    "|--- underground_wave_energy <= 7.270",
+    "|   |--- underground_wave_energy <= -7.270",
+    "|   |   |--- class: 0",
+    "|   |--- underground_wave_energy >  -7.270",
+    "|   |   |--- class: 1",
+    "|--- underground_wave_energy >  7.270",
+    "|   |--- class: 0"
+  ]
+}
